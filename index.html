@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>足球观赛导航卡 · Match Decoder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>⚽ 足球观赛导航卡</h1>
+      <p class="subtitle">给普通观众的 3 秒识别系统：先看区域，再看控球方，快速锁定候选触球人。</p>
+    </header>
+
+    <section class="card controls">
+      <h2>比赛输入</h2>
+      <div class="grid">
+        <label>
+          比赛模板
+          <select id="matchPreset"></select>
+        </label>
+        <label>
+          控球方
+          <select id="teamInPossession"></select>
+        </label>
+        <label>
+          球所在区域
+          <select id="pitchZone"></select>
+        </label>
+      </div>
+    </section>
+
+    <section class="card output">
+      <h2>即时提示</h2>
+      <div id="summary" class="summary"></div>
+      <div class="columns">
+        <div>
+          <h3>最可能触球者（Top 3）</h3>
+          <ol id="candidates"></ol>
+        </div>
+        <div>
+          <h3>观察重点</h3>
+          <ul id="watchPoints"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card output">
+      <h2>危险等级与下一步预判</h2>
+      <p id="riskLevel"></p>
+      <ul id="nextActions"></ul>
+    </section>
+
+    <section class="card output">
+      <h2>换人记录（保持系统有效）</h2>
+      <form id="subForm" class="sub-form">
+        <input id="minute" type="number" min="1" max="130" placeholder="分钟" required />
+        <input id="offPlayer" type="text" placeholder="下场球员（如 7 号 右边锋）" required />
+        <input id="onPlayer" type="text" placeholder="上场球员（如 19 号 右边锋）" required />
+        <button type="submit">记录换人</button>
+      </form>
+      <ul id="subLog"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
